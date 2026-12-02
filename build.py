@@ -91,6 +91,18 @@ MSG_GENERAL = "¡Hola! Me gustaría saber más sobre los cursos de PTH."
 
 NAV = [("cursos/", "Cursos"), ("empresas/", "Empresas"), ("equipo/", "Equipo"),
        ("preguntas-frecuentes/", "Preguntas frecuentes"), ("contacto/", "Contacto")]
+# Versión de site.css y site.js (cambia con su contenido): el navegador los guarda un día, pero baja la versión nueva apenas cambian.
+def _version_estaticos():
+    import hashlib
+    h = hashlib.md5()
+    for f in ("css/site.css", "js/site.js"):
+        with open(os.path.join(SRC, f), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:8]
+
+
+VERSION_ESTATICOS = _version_estaticos()
+
 PROGRAMAS = [("cursos/ingles-general/", "General English"), ("cursos/business-english/", "Business English"),
              ("cursos/ingles-para-viajar/", "Wanderlust"), ("cursos/ingles-para-sommeliers/", "English for Sommeliers"),
              ("cursos/examenes-cambridge/", "Exámenes Cambridge")]
@@ -201,7 +213,7 @@ def documento(p):
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="{rel(p, "assets/fonts/archivo-latin-800-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{rel(p, "assets/fonts/archivo-latin-400-normal.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel(p, "assets/css/site.css")}">
+<link rel="stylesheet" href="{rel(p, "assets/css/site.css")}?v={VERSION_ESTATICOS}">
 {GA_TAG if not PREVIEW else ""}
 {ld}
 </head>
@@ -211,7 +223,7 @@ def documento(p):
 {p.cuerpo(p)}
 </main>
 {pie(p)}
-<script src="{rel(p, "assets/js/site.js")}" defer></script>
+<script src="{rel(p, "assets/js/site.js")}?v={VERSION_ESTATICOS}" defer></script>
 </body>
 </html>
 '''
@@ -351,7 +363,7 @@ def c_inicio(p):
       {card_curso(p, "cursos/ingles-general/", "curso-general.webp", "Personas conversando en una clase de inglés", "General", "General English", "Inglés cotidiano, desde las bases hasta conversar con fluidez.", "Personas con o sin experiencia en el idioma.", "Todos los niveles")}
       {card_curso(p, "cursos/business-english/", "curso-business.webp", "Dos profesionales trabajando con una notebook", "Profesional", "Business English", "Reuniones, presentaciones, entrevistas y negociaciones en inglés.", "Ejecutivos, gerentes, directores y cualquier persona del mundo corporativo.", "8 módulos")}
       {card_curso(p, "cursos/ingles-para-viajar/", "curso-wanderlust.webp", "Viajera con mochila en un aeropuerto", "Viajes", "Wanderlust", "El inglés que necesitás para moverte por el mundo.", "Agentes de viaje y personas vinculadas al mundo del turismo.", "Todos los niveles")}
-      {card_curso(p, "cursos/ingles-para-sommeliers/", "", "", "Vinos", "English for Sommeliers", "Inglés para catas, el servicio en la mesa y las visitas a bodegas.", "Sommeliers y profesionales del vino que atienden en inglés.", "8 módulos", visual=(COPA_SVG, "VINOS"))}
+      {card_curso(p, "cursos/ingles-para-sommeliers/", "curso-sommeliers.webp", "Sommelier mostrando una copa de Malbec a dos turistas en una bodega", "Vinos", "English for Sommeliers", "Inglés para catas, el servicio en la mesa y las visitas a bodegas.", "Sommeliers y profesionales del vino que atienden en inglés.", "8 módulos")}
       {card_curso(p, "cursos/examenes-cambridge/", "curso-cambridge.webp", "Profesora acompañando a un grupo de estudiantes que preparan un examen", "Exámenes", "Exámenes Cambridge", "Preparación para los exámenes internacionales de Cambridge English.", "Quienes van a rendir un examen internacional de Cambridge.", "Según el examen")}
     </div>
     <div class="negro banda marco" style="margin-top: var(--s5)">
