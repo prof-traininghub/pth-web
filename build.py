@@ -92,7 +92,8 @@ MSG_GENERAL = "¡Hola! Me gustaría saber más sobre los cursos de PTH."
 NAV = [("cursos/", "Cursos"), ("empresas/", "Empresas"), ("equipo/", "Equipo"),
        ("preguntas-frecuentes/", "Preguntas frecuentes"), ("contacto/", "Contacto")]
 PROGRAMAS = [("cursos/ingles-general/", "General English"), ("cursos/business-english/", "Business English"),
-             ("cursos/ingles-para-viajar/", "Wanderlust"), ("cursos/examenes-cambridge/", "Exámenes Cambridge")]
+             ("cursos/ingles-para-viajar/", "Wanderlust"), ("cursos/ingles-para-sommeliers/", "English for Sommeliers"),
+             ("cursos/examenes-cambridge/", "Exámenes Cambridge")]
 
 
 def cabecera(p):
@@ -352,7 +353,11 @@ def c_inicio(p):
       {card_curso(p, "cursos/ingles-para-viajar/", "curso-wanderlust.webp", "Viajera con mochila en un aeropuerto", "Viajes", "Wanderlust", "El inglés que necesitás para moverte por el mundo.", "Agentes de viaje y personas vinculadas al mundo del turismo.", "Todos los niveles")}
       {card_curso(p, "cursos/examenes-cambridge/", "curso-cambridge.webp", "Profesora acompañando a un grupo de estudiantes que preparan un examen", "Exámenes", "Exámenes Cambridge", "Preparación para los exámenes internacionales de Cambridge English.", "Quienes van a rendir un examen internacional de Cambridge.", "Según el examen")}
     </div>
-    <div class="negro banda marco" style="margin-top: var(--s5)">
+    <div class="crema banda marco" style="margin-top: var(--s5)">
+      <div class="stack"><p class="eyebrow">Nuevo · Vinos</p><h2>English for Sommeliers</h2><p class="lead">Inglés para catas, el servicio en la mesa y las visitas a bodegas, con foco en los vinos argentinos.</p></div>
+      <div><a class="btn btn-primario" href="{rel(p, "cursos/ingles-para-sommeliers/")}">Ver el programa</a></div>
+    </div>
+    <div class="negro banda marco" style="margin-top: var(--s4)">
       <div class="stack"><p class="eyebrow">Empresas</p><h2>¿Tu empresa necesita inglés?</h2><p class="lead">Armamos programas a medida para equipos, online y en vivo.</p></div>
       <div><a class="btn btn-acento" href="{rel(p, "empresas/")}">Conocé la propuesta para empresas</a></div>
     </div>
@@ -454,6 +459,7 @@ def c_cursos(p):
     filas = [("cursos/ingles-general/", "General English", "Personas con o sin experiencia en el idioma.", "Principiante a avanzado"),
              ("cursos/business-english/", "Business English", "Ejecutivos, gerentes, directores y cualquier persona del mundo corporativo.", "Principiante a avanzado"),
              ("cursos/ingles-para-viajar/", "Wanderlust", "Agentes de viaje y personas vinculadas al mundo del turismo.", "Principiante a avanzado"),
+             ("cursos/ingles-para-sommeliers/", "English for Sommeliers", "Sommeliers y profesionales del vino que atienden en inglés.", "Intermedio (B1) en adelante"),
              ("cursos/examenes-cambridge/", "Exámenes Cambridge", "Quienes van a rendir un examen internacional de Cambridge.", "Según el examen")]
     trs = "".join(f'<tr><td><a class="enlace" href="{rel(p, r)}">{n}</a></td><td>{q}</td><td>{nv}</td></tr>' for r, n, q, nv in filas)
     return f'''<section class="hero negro">
@@ -810,7 +816,7 @@ def c_contacto(p):
           <div class="campo"><label for="c-wa">WhatsApp <span class="ayuda">(opcional)</span></label><input id="c-wa" name="whatsapp" type="tel" autocomplete="tel"></div>
         </div>
         <div class="campo"><label for="c-prog">Programa que te interesa</label>
-          <select id="c-prog" name="programa"><option value="">Elegí una opción</option><option>General English</option><option>Business English</option><option>Wanderlust</option><option>Exámenes Cambridge</option><option>Para mi empresa</option><option>No sé todavía</option></select></div>
+          <select id="c-prog" name="programa"><option value="">Elegí una opción</option><option>General English</option><option>Business English</option><option>Wanderlust</option><option>English for Sommeliers</option><option>Exámenes Cambridge</option><option>Para mi empresa</option><option>No sé todavía</option></select></div>
         <div class="campo"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" required></textarea></div>
         <div class="captcha" data-netlify-recaptcha="true"></div>
         <button class="btn btn-primario" type="submit">Enviar consulta</button>
@@ -909,16 +915,67 @@ def c_cambridge(p):
 {cierre(p, "Contanos cuándo querés rendir y te armamos un plan.")}'''
 
 
-def c_vino(p):
-    return hero_programa(p, "Vinos", "Inglés para el mundo del vino",
-        "Describí un vino, guiá una degustación y atendé visitantes de todo el mundo con el vocabulario preciso y la confianza para usarlo.",
-        pend("Niveles"), btn_wa(p, "Consultá sin cargo")) + f'''
-<section class="section" aria-labelledby="vino-t"><div class="wrap cols">
-  <div class="stack"><h2 id="vino-t">Para quién es</h2><ul class="lista"><li>Sommeliers y estudiantes de sommelier.</li><li>Equipos de bodegas y vinotecas.</li><li>Guías y personal de turismo del vino.</li></ul></div>
-  <div class="stack"><h2>Qué vas a practicar</h2><ul class="lista"><li>Vocabulario de cata: aromas, sabores, cuerpo y final.</li><li>Presentar una bodega, sus vinos y su terruño.</li><li>Guiar una degustación y responder preguntas.</li><li>Recomendar maridajes y atender en salón o vinoteca.</li></ul>
-  <p>{pend("Confirmar temas, niveles y modalidad")}</p></div>
-</div></section>
-{cierre(p, "Contanos a qué te dedicás en el mundo del vino.")}'''
+def c_sommeliers(p):
+    modulos = [("A. Tasting and describing wine", "Cata y descripción del vino: estructura de cata, adjetivos sensoriales y vocabulario técnico"),
+               ("B. Selling and recommending wine", "Recomendar y vender en la mesa: lenguaje cortés, <i lang=\"en\">would</i>, <i lang=\"en\">could</i>, <i lang=\"en\">I'd recommend</i> y maridajes"),
+               ("C. The winemaking process", "Del viñedo a la copa: las etapas de elaboración, con voz pasiva y conectores de secuencia"),
+               ("D. Wineries and wine tourism", "Bodegas y enoturismo: describir una bodega, guiar visitas y explicar normas a los visitantes"),
+               ("E. Wine regions: Argentina and the world", "Regiones del vino de Argentina, del Viejo y del Nuevo Mundo: clima, uvas, estilos y maridajes"),
+               ("F. Wine and identity", "El vino y quien lo hace: la filosofía de un enólogo o de una bodega, tradición e innovación"),
+               ("G. Comparing and evaluating wines", "Comparar y evaluar vinos: comparativos, conectores de contraste y cómo matizar una opinión"),
+               ("H. Sustainability and the future of wine", "Sostenibilidad y futuro del vino: cambio climático, vinos orgánicos y biodinámicos, certificaciones")]
+    trs = "".join(f'<tr><td lang="en">{m}</td><td>{d}</td></tr>' for m, d in modulos)
+    return hero_programa(p, "Vinos", "English for Sommeliers: inglés para el mundo del vino",
+        "Un programa de ocho módulos para sommeliers y profesionales del vino que atienden clientes, turistas o colegas en inglés, con foco en presentar los vinos argentinos a quienes los descubren por primera vez.",
+        "Intermedio (B1) en adelante", btn_wa(p, "Consultá sin cargo", ubic="portada") + '<a class="btn btn-sec" href="#modulos">Ver los módulos</a>') + f'''
+<section class="section alt" aria-labelledby="quien-t">
+  <div class="wrap cols">
+    <div class="stack"><p class="eyebrow">Para quién es</p><h2 id="quien-t">Para quienes trabajan con vino</h2></div>
+    <ul class="lista">
+      <li>Sommeliers y equipos de restaurantes, vinotecas y bodegas.</li>
+      <li>Quienes atienden clientes o turistas que hablan inglés.</li>
+      <li>Guías de visitas y degustaciones en bodegas.</li>
+      <li>Quienes quieren participar de ferias, concursos o capacitaciones internacionales.</li>
+    </ul>
+  </div>
+</section>
+<section class="section" id="modulos" aria-labelledby="mod-t">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">El programa</p><h2 id="mod-t">Los ocho módulos</h2>
+      <p class="lead">Cada módulo parte de una situación real del mundo del vino, trabaja la gramática que hace falta para resolverla y cierra con una tarea que podés usar en tu trabajo.</p></div>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th scope="col">Módulo</th><th scope="col">Qué practicás</th></tr></thead>
+      <tbody>{trs}</tbody>
+    </table></div>
+    <p class="muted" style="margin-top:var(--s4);max-width:46rem">El programa completo dura un año, con una clase por semana (unas 48 clases), y los módulos se pueden tomar por separado. En cada clase trabajamos la pronunciación de uvas, regiones y términos técnicos.</p>
+  </div>
+</section>
+<section class="section crema" aria-labelledby="logros-t">
+  <div class="wrap cols">
+    <div class="stack"><p class="eyebrow">Al terminar</p><h2 id="logros-t">Hablar de vino en inglés como un profesional</h2>
+      <p class="muted">Trabajamos con material auténtico: videos de sommeliers y productores, reseñas y notas de cata reales.</p></div>
+    <ul class="lista">
+      <li>Describir un vino con precisión: color, nariz, boca, final y potencial de guarda.</li>
+      <li>Presentar los vinos y las regiones de Argentina a clientes y turistas extranjeros.</li>
+      <li>Recomendar vinos y maridajes, y atender a clientes en inglés.</li>
+      <li>Explicar el proceso de elaboración y la filosofía de una bodega.</li>
+      <li>Guiar una visita o una degustación para turistas.</li>
+      <li>Conversar sobre sostenibilidad, vinos orgánicos y biodinámicos.</li>
+    </ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="cert-t">
+  <div class="wrap cols">
+    <div class="stack"><p class="eyebrow">Evaluación</p><h2 id="cert-t">Constancia por módulo y certificado final</h2>
+      <p class="muted">El certificado de PTH acredita las horas y los contenidos cursados. No reemplaza a un examen internacional ni a una certificación de sommelier.</p></div>
+    <ul class="lista">
+      <li>En cada clase, una devolución oral con correcciones y sugerencias.</li>
+      <li>En cada módulo, una tarea final de situación real y una constancia con las horas cursadas.</li>
+      <li>Al completar los ocho módulos y una evaluación integradora, el certificado PTH <span lang="en">English for Sommeliers</span>.</li>
+    </ul>
+  </div>
+</section>
+{cierre(p, "Contanos a qué te dedicás en el mundo del vino y armamos tu plan del año.")}'''
 
 
 # ---------- sitio ----------
@@ -926,12 +983,13 @@ def paginas():
     gen_desc = "Curso de inglés online para adultos, desde cero hasta la fluidez. Clases en vivo, material auténtico y feedback en cada encuentro. Consultá sin cargo."
     bus_desc = "Inglés para reuniones, presentaciones, entrevistas y negociaciones. Ocho módulos sobre el mundo laboral, en vivo y online. Individual o para empresas."
     wan_desc = "Wanderlust: clases de inglés en vivo para viajar con confianza. Aeropuertos, hoteles, compras y qué hacer si algo sale mal. Todos los niveles."
+    som_desc = "Inglés para sommeliers y profesionales del vino: catas, recomendaciones en la mesa, visitas a bodegas y vinos argentinos. Ocho módulos online y en vivo."
     return [
         Pagina("", "Professional Training Hub | Clases de inglés online en vivo",
                "Professional Training Hub (PTH), academia online de inglés: General English, Business English, Wanderlust y exámenes Cambridge. Clases en vivo, individuales o en grupos reducidos.",
                None, MSG_GENERAL, c_inicio, jsonld=[ORG_LD, WEBSITE_LD]),
         Pagina("cursos/", "Cursos de inglés online en vivo | PTH",
-               "Programas de inglés online en vivo: inglés general, de negocios, para viajar y preparación de exámenes Cambridge. Individuales o en grupos reducidos.",
+               "Programas de inglés online en vivo: inglés general, de negocios, para viajar, para sommeliers y preparación de exámenes Cambridge. Individuales o en grupos reducidos.",
                None, MSG_GENERAL, c_cursos, migas=[("cursos/", "Cursos")], activo="cursos/"),
         Pagina("cursos/ingles-general/", "Curso de inglés general online en vivo | PTH", gen_desc, None,
                "¡Hola! Me interesa General English.", c_general,
@@ -945,6 +1003,10 @@ def paginas():
                "¡Hola! Me interesa Wanderlust, el curso de inglés para viajar.", c_wanderlust,
                migas=[("cursos/", "Cursos"), ("cursos/ingles-para-viajar/", "Wanderlust")], activo="cursos/",
                jsonld=[curso_ld("Wanderlust: inglés para viajar", wan_desc, "cursos/ingles-para-viajar/")]),
+        Pagina("cursos/ingles-para-sommeliers/", "English for Sommeliers: inglés para el mundo del vino | PTH", som_desc, None,
+               "¡Hola! Me interesa English for Sommeliers, el programa de inglés para el mundo del vino.", c_sommeliers,
+               migas=[("cursos/", "Cursos"), ("cursos/ingles-para-sommeliers/", "English for Sommeliers")], activo="cursos/",
+               jsonld=[curso_ld("English for Sommeliers", som_desc, "cursos/ingles-para-sommeliers/")]),
         Pagina("cursos/examenes-cambridge/", "Preparación de exámenes Cambridge online | PTH", "Preparación para los exámenes internacionales de Cambridge English, como FCE, CAE y CPE. Clases en vivo, modelos reales y feedback en cada clase.", None,
                "¡Hola! Me interesa la preparación de exámenes Cambridge.", c_cambridge,
                migas=[("cursos/", "Cursos"), ("cursos/examenes-cambridge/", "Exámenes Cambridge")], activo="cursos/",
@@ -972,12 +1034,7 @@ def paginas():
 
 
 def borradores():
-    return [
-        Pagina("cursos/ingles-para-el-vino/", "Inglés para el mundo del vino y sommeliers | PTH",
-               "Inglés para sommeliers, bodegas y turismo del vino: describir vinos, guiar degustaciones y atender visitantes. Clases online en vivo.",
-               None, "¡Hola! Me interesa el curso de inglés para el vino.", c_vino,
-               migas=[("cursos/", "Cursos"), ("cursos/ingles-para-el-vino/", "Inglés para el vino")], activo="cursos/", borrador=True),
-    ]
+    return []
 
 
 def portal():
