@@ -402,6 +402,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .grid-4 { display: grid; gap: var(--s4); }
 @media (min-width: 600px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+/* Cinco cursos: en compu, 3 arriba y 2 centrados abajo */
+@media (min-width: 900px) {
+  .grid-5 { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .grid-5 > .prog { flex: 0 1 calc((100% - 40px) / 3); }
+}
 .prog-visual { position: relative; aspect-ratio: 16 / 10; background: var(--negro); color: var(--amarillo); display: grid; place-items: center; align-content: center; gap: 10px; }
 .prog-visual svg { width: 64px; height: 64px; fill: none; stroke: var(--amarillo); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .prog-visual span { font-family: var(--narrow); font-weight: 700; font-size: 14px; letter-spacing: .14em; color: var(--on-negro); }

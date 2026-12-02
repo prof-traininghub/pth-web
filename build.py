@@ -347,17 +347,14 @@ def c_inicio(p):
 <section class="section" id="cursos" aria-labelledby="prog-t">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Nuestros cursos</p><h2 id="prog-t">Encontrá el curso ideal para vos</h2></div>
-    <div class="grid-4">
+    <div class="grid-4 grid-5">
       {card_curso(p, "cursos/ingles-general/", "curso-general.webp", "Personas conversando en una clase de inglés", "General", "General English", "Inglés cotidiano, desde las bases hasta conversar con fluidez.", "Personas con o sin experiencia en el idioma.", "Todos los niveles")}
       {card_curso(p, "cursos/business-english/", "curso-business.webp", "Dos profesionales trabajando con una notebook", "Profesional", "Business English", "Reuniones, presentaciones, entrevistas y negociaciones en inglés.", "Ejecutivos, gerentes, directores y cualquier persona del mundo corporativo.", "8 módulos")}
       {card_curso(p, "cursos/ingles-para-viajar/", "curso-wanderlust.webp", "Viajera con mochila en un aeropuerto", "Viajes", "Wanderlust", "El inglés que necesitás para moverte por el mundo.", "Agentes de viaje y personas vinculadas al mundo del turismo.", "Todos los niveles")}
+      {card_curso(p, "cursos/ingles-para-sommeliers/", "", "", "Vinos", "English for Sommeliers", "Inglés para catas, el servicio en la mesa y las visitas a bodegas.", "Sommeliers y profesionales del vino que atienden en inglés.", "8 módulos", visual=(COPA_SVG, "VINOS"))}
       {card_curso(p, "cursos/examenes-cambridge/", "curso-cambridge.webp", "Profesora acompañando a un grupo de estudiantes que preparan un examen", "Exámenes", "Exámenes Cambridge", "Preparación para los exámenes internacionales de Cambridge English.", "Quienes van a rendir un examen internacional de Cambridge.", "Según el examen")}
     </div>
-    <div class="crema banda marco" style="margin-top: var(--s5)">
-      <div class="stack"><p class="eyebrow">Nuevo · Vinos</p><h2>English for Sommeliers</h2><p class="lead">Inglés para catas, el servicio en la mesa y las visitas a bodegas, con foco en los vinos argentinos.</p></div>
-      <div><a class="btn btn-primario" href="{rel(p, "cursos/ingles-para-sommeliers/")}">Ver el programa</a></div>
-    </div>
-    <div class="negro banda marco" style="margin-top: var(--s4)">
+    <div class="negro banda marco" style="margin-top: var(--s5)">
       <div class="stack"><p class="eyebrow">Empresas</p><h2>¿Tu empresa necesita inglés?</h2><p class="lead">Armamos programas a medida para equipos, online y en vivo.</p></div>
       <div><a class="btn btn-acento" href="{rel(p, "empresas/")}">Conocé la propuesta para empresas</a></div>
     </div>
@@ -440,8 +437,14 @@ def c_inicio(p):
 </section>'''
 
 
-def card_curso(p, ruta, img, alt, eyebrow, titulo, texto, para, pie_txt):
-    if img:
+COPA_SVG = ('<svg viewBox="0 0 24 24"><path d="M7 3h10c.4 3.6-.6 7.4-5 8.6C7.6 10.4 6.6 6.6 7 3z"/>'
+            '<path d="M7.4 6.5h9.2"/><path d="M12 11.6V20M8.5 20.5h7"/></svg>')
+
+
+def card_curso(p, ruta, img, alt, eyebrow, titulo, texto, para, pie_txt, visual=None):
+    if visual:
+        media = f'<div class="prog-visual marco" aria-hidden="true">{visual[0]}<span>{visual[1]}</span></div>'
+    elif img:
         media = f'<img src="{rel(p, "assets/img/" + img)}" alt="{alt}" width="640" height="400" loading="lazy">'
     else:
         media = ('<div class="prog-visual marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v13H5z"/>'
