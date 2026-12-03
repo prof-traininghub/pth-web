@@ -305,7 +305,7 @@
         <h2 id="mat-t" class="p-h2">Tu material</h2>
         <div class="p-accesos">
           <a href="#material"><b>Programa</b><span>Módulos, temas, bibliografía y exámenes de ${varios ? 'tus cursos' : 'tu nivel'}.</span></a>
-          ${url(k.classroom) ? `<a ${ext} href="${url(k.classroom)}"><b>Material extra</b><span>Tareas y práctica, en Classroom.</span></a>` : ''}
+          ${url((datos.config || {}).bookHub) ? `<a ${ext} href="${url(datos.config.bookHub)}"><b lang="en">The Book Hub</b><span>Tu espacio para relajarte con buenas historias en inglés.</span></a>` : ''}
           <a href="#progreso"><b>Tu progreso</b><span>Las devoluciones de tus profes.</span></a>
         </div>
       </section>

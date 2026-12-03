@@ -33,11 +33,14 @@ const HOJAS = {
 const NOMBRES = { alumnos: 'Alumnos', cuotas: 'Cuotas', programas: 'Programas', opiniones: 'Opiniones',
                   config: 'Config', docentes: 'Docentes', niveles: 'Niveles',
                   suscripciones: 'Suscripciones', avisos: 'Avisos', devoluciones: 'Devoluciones' };
+// The Book Hub: carpeta de Drive con libros para leer en inglés. Se puede cambiar en Config → «Link de The Book Hub».
+const LINK_BOOK_HUB = 'https://drive.google.com/drive/folders/1csQWR4GGu91weh7kI9O0Idf2wFHcCDXZ';
 const CONFIG_INICIAL = [
   ['Cuenta 1 · Titular', ''], ['Cuenta 1 · Entidad', ''], ['Cuenta 1 · Alias', ''], ['Cuenta 1 · CVU', ''], ['Cuenta 1 · WhatsApp', ''],
   ['Cuenta 2 · Titular', ''], ['Cuenta 2 · Entidad', ''], ['Cuenta 2 · Alias', ''], ['Cuenta 2 · CVU', ''], ['Cuenta 2 · WhatsApp', ''],
   ['WhatsApp Caro', '5491134953141'], ['WhatsApp Marian', '5491153350085'],
-  ['Mensaje del inicio', '']
+  ['Mensaje del inicio', ''],
+  ['Link de The Book Hub', LINK_BOOK_HUB]
 ];
 
 /* ---------------- Web app ---------------- */
@@ -139,7 +142,7 @@ function leerSesion(s) {
 function versionDatos() { return PropertiesService.getScriptProperties().getProperty('VERSION_DATOS') || '0'; }
 // La caché cambia con cada edición de la planilla y también cada día (cuotas vencidas, mes que empieza).
 // VERSION_CODIGO: subirlo cuando cambia cómo se arman los datos, así no se sirve nada armado con el código anterior.
-const VERSION_CODIGO = '4';
+const VERSION_CODIGO = '5';
 function claveVersion() { return VERSION_CODIGO + ':' + versionDatos() + ':' + Utilities.formatDate(new Date(), ZONA, 'yyyyMMdd'); }
 function comprimir(obj) { return Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(JSON.stringify(obj), 'application/json')).getBytes()); }
 function descomprimir(z) {
@@ -496,7 +499,8 @@ function datosDelAlumno(a, usuario) {
     config: {
       cuentas: cuentasDePago(c),
       waCaro: c['WhatsApp Caro'] || '', waMarian: c['WhatsApp Marian'] || '',
-      mensaje: c['Mensaje del inicio'] || ''
+      mensaje: c['Mensaje del inicio'] || '',
+      bookHub: /^https?:\/\//i.test(texto(c['Link de The Book Hub'])) ? texto(c['Link de The Book Hub']) : LINK_BOOK_HUB
     }
   };
 }
